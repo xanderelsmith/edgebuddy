@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgebuddy"
+version = "1.0.0"
+description = "EdgeBuddy - Flutter app with Python bridge for Gemma and MediaPipe"
+requires-python = ">=3.8"
+
+[tool.taskipy.tasks]
+# Initialize and run Gemma bridge
+gemma = "python lib/core/gemma_code.py"
+
+# Initialize and run MediaPipe bridge  
+mediapipe = "python lib/core/mediapipe_code.py"
+
+# Install dependencies for Gemma
+install-gemma = "pip install litegenai || pip install transformers torch"
+
+# Install dependencies for MediaPipe
+install-mediapipe = "pip install mediapipe opencv-python"
+
+# Install all dependencies
+install-all = "task install-gemma && task install-mediapipe"
+
+# Test Gemma bridge
+test-gemma = "echo '{\"request_id\":\"test\",\"action\":\"init\",\"model_path\":\"gemma-3n-E2B-it-int4.task\",\"max_tokens\":1024}' | python lib/core/gemma_code.py"
+
+# Test MediaPipe bridge
+test-mediapipe = "echo '{\"request_id\":\"test\",\"image_path\":\"test.jpg\"}' | python lib/core/mediapipe_code.py"
+
+
+
+
+
+
+
+
